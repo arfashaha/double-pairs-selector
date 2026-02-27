@@ -1,0 +1,338 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Rotating Doubles Selector</title>
+  <style>
+    :root{
+      --bg1:#0b1020;
+      --bg2:#0a2a5e;
+      --card: rgba(255,255,255,.08);
+      --card2: rgba(255,255,255,.12);
+      --text:#eaf0ff;
+      --muted: rgba(234,240,255,.72);
+      --line: rgba(255,255,255,.12);
+      --accent1:#7c3aed;
+      --accent2:#22c55e;
+      --accent3:#38bdf8;
+      --danger:#fb7185;
+      --shadow: 0 16px 50px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 10% 0%, rgba(124,58,237,.35), transparent 60%),
+        radial-gradient(1100px 700px at 90% 10%, rgba(56,189,248,.28), transparent 55%),
+        radial-gradient(900px 600px at 50% 110%, rgba(34,197,94,.18), transparent 55%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+      min-height:100vh;
+      padding:32px 18px 52px;
+    }
+    .container{max-width:1200px;margin:0 auto}
+    .hero{
+      display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;
+      margin-bottom:18px;
+    }
+    .title h1{margin:0;font-size:28px;letter-spacing:.2px}
+    .title p{margin:8px 0 0;color:var(--muted);line-height:1.4}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 12px;border-radius:999px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow: 0 10px 30px rgba(0,0,0,.2);
+      color:var(--muted);
+      font-size:12px;
+      margin-top:10px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:16px;
+    }
+    @media(min-width:980px){
+      .grid{grid-template-columns: 420px 1fr;}
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      padding:16px;
+    }
+    .card h3{margin:0 0 10px;font-size:16px;letter-spacing:.2px}
+    .muted{color:var(--muted)}
+    .err{
+      border:1px solid rgba(251,113,133,.55);
+      background: rgba(251,113,133,.12);
+      color: #ffd0d7;
+      padding:12px 14px;border-radius: 14px;
+      margin: 0 0 14px;
+    }
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    input{
+      width:100%;
+      padding:11px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(10,16,32,.35);
+      color: var(--text);
+      outline: none;
+    }
+    input::placeholder{color:rgba(234,240,255,.35)}
+    .btn{
+      appearance:none;border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.08);
+      color: var(--text);
+      padding:10px 12px;border-radius: 14px;
+      cursor:pointer;
+      transition: transform .05s ease, background .15s ease, border .15s ease;
+      font-weight:600;
+    }
+    .btn:hover{background: rgba(255,255,255,.12);border-color: rgba(255,255,255,.2)}
+    .btn:active{transform: translateY(1px)}
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(124,58,237,.95), rgba(56,189,248,.75));
+      border-color: rgba(124,58,237,.35);
+    }
+    .btn.primary:hover{filter:brightness(1.05)}
+    .btn.good{
+      background: linear-gradient(135deg, rgba(34,197,94,.9), rgba(56,189,248,.45));
+      border-color: rgba(34,197,94,.28);
+    }
+    .btn.danger{
+      background: rgba(251,113,133,.14);
+      border-color: rgba(251,113,133,.35);
+    }
+    .stat{
+      padding:10px 12px;border-radius: 14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      font-size:13px;
+      color: var(--muted);
+    }
+    .highlight{
+      padding:12px 14px;border-radius: 16px;
+      border: 1px solid rgba(34,197,94,.25);
+      background: rgba(34,197,94,.10);
+    }
+    .highlight b{color:#d9ffe8}
+    table{
+      width:100%;
+      border-collapse: collapse;
+      overflow:hidden;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.10);
+    }
+    th, td{
+      padding:10px 10px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      vertical-align: top;
+      font-size: 13px;
+    }
+    th{
+      color: rgba(234,240,255,.75);
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: .12em;
+      background: rgba(255,255,255,.06);
+    }
+    tr:nth-child(even) td{background: rgba(255,255,255,.03)}
+    .top2{font-weight:800;color:#eafff4}
+    .mono{font-variant-numeric: tabular-nums;}
+    .setbox{
+      display:flex;gap:6px;align-items:center;flex-wrap:wrap;
+    }
+    .setbox input{
+      width:66px;
+      padding:8px 9px;border-radius: 12px;
+    }
+    .tag{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:7px 10px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      color: var(--muted);
+      font-size: 12px;
+    }
+    a.link{
+      color: #cfe8ff;
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(207,232,255,.5);
+    }
+    a.link:hover{border-bottom-color: rgba(207,232,255,.9)}
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="hero">
+      <div class="title">
+        <h1>Rotating Doubles Selector</h1>
+        <p>
+          Format: <b>Best of 3</b>, each set to <b>{{target_points}}</b>, win by <b>{{win_by}}</b>.<br/>
+          Tiebreakers: <b>match wins</b> → <b>set wins</b> → <b>head-to-head</b> → <b>points diff</b> → <b>total points</b>.
+        </p>
+        <div class="pill">
+          <span>📌</span>
+          <span class="mono">{{completed}} / {{total_matches}} matches recorded</span>
+        </div>
+      </div>
+
+      <div class="row">
+        <a class="btn good link" href="/export/matches.png">⬇ Match History PNG</a>
+        <a class="btn good link" href="/export/leaderboard.png">⬇ Leaderboard PNG</a>
+        <a class="btn good link" href="/export/leaderboard.csv">⬇ Leaderboard CSV</a>
+        <a class="btn good link" href="/export/matches.csv">⬇ Matches CSV</a>
+        <a class="btn good link" href="/export/all.json">⬇ Full JSON</a>
+      </div>
+    </div>
+
+    {% if err %}
+      <div class="err">⚠️ {{err}}</div>
+    {% endif %}
+
+    <div class="grid">
+      <div class="card">
+        <h3>Setup</h3>
+        <p class="muted" style="margin-top:0;">
+          Enter players as a comma-separated list (min 4). Example: <span class="mono">A,B,C,D,E,F</span>
+        </p>
+
+        <form method="post" action="/set_players">
+          <input name="players_csv" value="{{ ','.join(players) }}" placeholder="A,B,C,D,E,F"/>
+          <div class="row" style="margin-top:10px;">
+            <button class="btn primary" type="submit">Update players (reset results)</button>
+          </div>
+        </form>
+
+        {% if top2 %}
+          <div class="highlight" style="margin-top:14px;">
+            ✅ Current best pair: <b class="top2">{{top2[0]}}</b> + <b class="top2">{{top2[1]}}</b>
+          </div>
+        {% endif %}
+
+        <form method="post" action="/clear_results" style="margin-top:12px;">
+          <button class="btn danger" type="submit">Clear all results</button>
+        </form>
+
+        <p class="muted" style="margin-top:12px; margin-bottom:0;">
+          Note: For some player counts, not everyone plays every “partner round”.
+          Partner coverage is generated via round-robin pairing.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Leaderboard</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Player</th>
+              <th>Match Wins</th>
+              <th>Set Wins</th>
+              <th>Points Diff</th>
+              <th>Points For</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for st in ranking %}
+            <tr>
+              <td class="mono">{{loop.index}}</td>
+              <td class="{{ 'top2' if loop.index <= 2 else '' }}">{{st.name}}</td>
+              <td class="mono">{{st.match_wins}}</td>
+              <td class="mono">{{st.set_wins}}</td>
+              <td class="mono">{{st.points_diff}}</td>
+              <td class="mono">{{st.pts_for}}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+
+        <div class="row" style="margin-top:12px;">
+          <div class="tag">MW: match wins</div>
+          <div class="tag">SW: set wins</div>
+          <div class="tag">PD: points for − points against</div>
+          <div class="tag">PF: total points for</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <h3>Matches</h3>
+      <p class="muted" style="margin-top:0;">
+        Enter Set 1 and Set 2. Enter Set 3 only if needed (1–1 after two sets).
+        Valid set example: <span class="mono">21–19</span> or <span class="mono">25–23</span>.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Round</th>
+            <th>Team A</th>
+            <th>Team B</th>
+            <th>Set 1</th>
+            <th>Set 2</th>
+            <th>Set 3</th>
+            <th>Saved</th>
+            <th>Save</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for m in matches %}
+          {% set r = results.get(m.match_id) %}
+          {% set s = r.set_scores if r else [(None,None),(None,None),(None,None)] %}
+          <tr>
+            <td class="mono">{{m.match_id}}</td>
+            <td class="mono">{{m.round_no}}</td>
+            <td>{{m.p1}} + {{m.p2}}</td>
+            <td>{{m.p3}} + {{m.p4}}</td>
+
+            <form method="post" action="/submit_result">
+              <input type="hidden" name="match_id" value="{{m.match_id}}"/>
+
+              <td>
+                <div class="setbox">
+                  <input class="mono" name="s1a" type="number" min="0" placeholder="A" value="{{ s[0][0] if s[0][0] is not none else '' }}"/>
+                  <input class="mono" name="s1b" type="number" min="0" placeholder="B" value="{{ s[0][1] if s[0][1] is not none else '' }}"/>
+                </div>
+              </td>
+              <td>
+                <div class="setbox">
+                  <input class="mono" name="s2a" type="number" min="0" placeholder="A" value="{{ s[1][0] if s[1][0] is not none else '' }}"/>
+                  <input class="mono" name="s2b" type="number" min="0" placeholder="B" value="{{ s[1][1] if s[1][1] is not none else '' }}"/>
+                </div>
+              </td>
+              <td>
+                <div class="setbox">
+                  <input class="mono" name="s3a" type="number" min="0" placeholder="A" value="{{ s[2][0] if s[2][0] is not none else '' }}"/>
+                  <input class="mono" name="s3b" type="number" min="0" placeholder="B" value="{{ s[2][1] if s[2][1] is not none else '' }}"/>
+                </div>
+              </td>
+
+              <td class="muted mono">
+                {% if r %}
+                  {{r.setsA}}–{{r.setsB}} • Pts {{r.ptsA}}–{{r.ptsB}}
+                {% else %}
+                  —
+                {% endif %}
+              </td>
+
+              <td><button class="btn" type="submit">Save</button></td>
+            </form>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</body>
+</html>
